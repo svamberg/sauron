@@ -926,7 +926,9 @@ sub menu_handler {
           end_form;
 
     # Link back to zone display
-    print "<BR><a href=\"$selfurl?menu=zones&selected_zone=$zone_name\">&laquo; Back to zone $zone_name</a>";
+    print "<BR><a href=\"$selfurl?menu=zones&amp;selected_zone=" .
+          CGI::escape($zone_name) . "\">&laquo; Back to zone " .
+          encode_entities($zone_name) . "</a>";
 
     return;
   }

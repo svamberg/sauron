@@ -128,6 +128,8 @@ req(param => { menu => 'zones', selected_zone => 'catgrp-cat.example' });
 
 $out = req(param => { menu => 'zones', sub => 'CatalogGroups' });
 like($out, qr/Catalog Zone Groups/, 'group list');
+like($out, qr/selected_zone=catgrp-cat\.example">&laquo; Back to zone catgrp-cat\.example</,
+     'the back link');
 like($out, qr/&lt;script&gt;alert\(1\)&lt;\/script&gt;/, 'the comment is escaped');
 unlike($out, qr/<script>alert\(1\)/, '... not put into the page as HTML');
 

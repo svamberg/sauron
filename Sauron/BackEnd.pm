@@ -5748,7 +5748,8 @@ sub add_catalog_group_def($$$) {
 # Removes a group definition from a catalog zone.
 # Also removes all group assignments using this name within the catalog,
 # in one transaction.
-# Returns: 0 or more on success, negative on error (-100: commit failed)
+# Returns: 0 or more on success, negative on error (-100: commit failed;
+# reported by the DB-Pg.pm backend, DB-DBI.pm's db_commit() is never < 0)
 sub delete_catalog_group_def($$) {
   my($catalog_zone_id, $group_name) = @_;
   my($res);
